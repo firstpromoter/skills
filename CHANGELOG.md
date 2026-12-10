@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.2.0](https://github.com/firstpromoter/skills/compare/v1.1.1...v1.2.0) (2026-12-10)
+
+
+### Features
+
+* compare affiliates over time with get_promoters_report ([#9](https://github.com/firstpromoter/skills/issues/9)) ([b522fb7](https://github.com/firstpromoter/skills/commit/b522fb7be7d111d760fcefc982844302adb0deea))
+
+
+### Bug Fixes
+
+* publish a directory branch without repo-only files ([#10](https://github.com/firstpromoter/skills/issues/10)) ([2caa596](https://github.com/firstpromoter/skills/commit/2caa596b6426734ce99bfb9b2da4e9bc7eb63245))
+
 ## [1.1.1](https://github.com/firstpromoter/skills/compare/v1.1.0...v1.1.1) (2026-11-27)
 
 
