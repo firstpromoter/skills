@@ -74,4 +74,4 @@ Questions and ideas: [GitHub Discussions](https://github.com/firstpromoter/skill
 
 ## License
 
-[MIT](LICENSE) · [Privacy](https://firstpromoter.com/privacy)
+[MIT](LICENSE.md) · [Privacy](https://firstpromoter.com/privacy)
