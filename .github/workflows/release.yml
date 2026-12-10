@@ -2,9 +2,11 @@ name: Release
 
 # Keeps a release PR open that bumps every version and updates CHANGELOG.md from Conventional Commits.
 # Merging it tags vX.Y.Z and publishes the GitHub Release.
+# Run it by hand (Actions → Release → Run workflow, on main) to republish the `directory` branch without a release.
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -20,14 +22,19 @@ jobs:
         with:
           config-file: .github/release-please-config.json
           manifest-file: .github/.release-please-manifest.json
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
 
-      # The plugin directory tracks the `directory` branch and, for unverified organizations, refuses
-      # anything beyond what Claude Code needs. Each release publishes a parentless commit holding only
-      # the Claude Code plugin: manifest, MCP config, skills, icon, README and license.
+  # The plugin directory tracks the `directory` branch and, for unverified organizations, refuses
+  # anything beyond what Claude Code needs. Each release (or manual run from main) publishes a parentless
+  # commit holding only the Claude Code plugin: manifest, MCP config, skills, icon, README and license.
+  directory:
+    needs: release-please
+    if: needs.release-please.outputs.release_created || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    runs-on: ubuntu-latest
+    steps:
       - uses: actions/checkout@v4
-        if: steps.release.outputs.release_created
       - name: Publish directory branch
-        if: steps.release.outputs.release_created
         env:
           GIT_AUTHOR_NAME: github-actions[bot]
           GIT_AUTHOR_EMAIL: 41898283+github-actions[bot]@users.noreply.github.com
@@ -36,5 +43,5 @@ jobs:
         run: |
           git read-tree --empty
           git add .claude-plugin/plugin.json .mcp.json skills assets/icon.png README.md LICENSE.md
-          commit=$(git commit-tree "$(git write-tree)" -m "chore: directory build of ${{ steps.release.outputs.tag_name }}")
+          commit=$(git commit-tree "$(git write-tree)" -m "chore: directory build of v$(jq -r .version .claude-plugin/plugin.json) ($(git rev-parse --short HEAD))")
           git push -f origin "$commit:refs/heads/directory"
