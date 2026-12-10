@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.2](https://github.com/firstpromoter/skills/compare/v1.2.1...v1.2.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* show the plugin as FirstPromoter ([#16](https://github.com/firstpromoter/skills/issues/16)) ([f67544d](https://github.com/firstpromoter/skills/commit/f67544dc2014c8af954acabce4275a695a35c032))
+
 ## [1.2.1](https://github.com/firstpromoter/skills/compare/v1.2.0...v1.2.1) (2026-12-10)
 
 

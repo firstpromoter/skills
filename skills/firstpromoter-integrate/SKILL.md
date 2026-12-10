@@ -4,7 +4,7 @@ description: Integrate FirstPromoter affiliate and referral tracking into a webs
 license: MIT
 metadata:
   author: FirstPromoter
-  version: "1.2.1" # x-release-please-version
+  version: "1.2.2" # x-release-please-version
 ---
 
 # Integrate FirstPromoter
