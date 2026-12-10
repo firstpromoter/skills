@@ -6,6 +6,7 @@
   "plugins": [
     {
       "name": "firstpromoter",
+      "displayName": "FirstPromoter",
       "description": "Integrate FirstPromoter affiliate tracking, run your affiliate program and review fraud.",
       "source": "./",
       "category": "productivity"
