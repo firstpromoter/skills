@@ -34,14 +34,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # Built through the API so GitHub signs the commit (the branch requires verified signatures).
       - name: Publish directory branch
         env:
-          GIT_AUTHOR_NAME: github-actions[bot]
-          GIT_AUTHOR_EMAIL: 41898283+github-actions[bot]@users.noreply.github.com
-          GIT_COMMITTER_NAME: github-actions[bot]
-          GIT_COMMITTER_EMAIL: 41898283+github-actions[bot]@users.noreply.github.com
+          GH_TOKEN: ${{ github.token }}
         run: |
-          git read-tree --empty
-          git add .claude-plugin/plugin.json .mcp.json skills assets/icon.png README.md LICENSE.md
-          commit=$(git commit-tree "$(git write-tree)" -m "chore: directory build of v$(jq -r .version .claude-plugin/plugin.json) ($(git rev-parse --short HEAD))")
-          git push -f origin "$commit:refs/heads/directory"
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/git"
+          tree='[]'
+          for f in $(git ls-files .claude-plugin/plugin.json .mcp.json skills assets/icon.png README.md LICENSE.md); do
+            sha=$(base64 -w0 "$f" | jq -Rs '{content: ., encoding: "base64"}' | gh api "$api/blobs" --input - -q .sha)
+            tree=$(jq -c --arg p "$f" --arg s "$sha" '. + [{path: $p, mode: "100644", type: "blob", sha: $s}]' <<<"$tree")
+          done
+          t=$(jq -n --argjson t "$tree" '{tree: $t}' | gh api "$api/trees" --input - -q .sha)
+          msg="chore: directory build of v$(jq -r .version .claude-plugin/plugin.json) ($(git rev-parse --short HEAD))"
+          c=$(jq -n --arg t "$t" --arg m "$msg" '{tree: $t, message: $m, parents: []}' | gh api "$api/commits" --input - -q .sha)
+          gh api -X PATCH "$api/refs/heads/directory" -f sha="$c" -F force=true -q .object.sha
