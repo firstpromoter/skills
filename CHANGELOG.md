@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/firstpromoter/skills/compare/v1.2.0...v1.2.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* publish only the plugin files to the directory branch ([#13](https://github.com/firstpromoter/skills/issues/13)) ([080b47c](https://github.com/firstpromoter/skills/commit/080b47cb9365d5d5df156876f150e17757fedefd))
+
 ## [1.2.0](https://github.com/firstpromoter/skills/compare/v1.1.1...v1.2.0) (2026-12-10)
 
 
