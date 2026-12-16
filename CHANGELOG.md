@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.4](https://github.com/firstpromoter/skills/compare/v1.2.3...v1.2.4) (2026-12-16)
+
+
+### Bug Fixes
+
+* describe what the MCP server can change in the directory build ([#22](https://github.com/firstpromoter/skills/issues/22)) ([15d8c2f](https://github.com/firstpromoter/skills/commit/15d8c2f4e2d2e53424c402be94b38325c1d2098a))
+
 ## [1.2.3](https://github.com/firstpromoter/skills/compare/v1.2.2...v1.2.3) (2026-12-16)
 
 
