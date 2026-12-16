@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.3](https://github.com/firstpromoter/skills/compare/v1.2.2...v1.2.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* pass the plugin directory's automatic checks ([#19](https://github.com/firstpromoter/skills/issues/19)) ([7b2402f](https://github.com/firstpromoter/skills/commit/7b2402f304a28f0b7136c48dc639162332dc3901))
+
 ## [1.2.2](https://github.com/firstpromoter/skills/compare/v1.2.1...v1.2.2) (2026-12-10)
 
 
