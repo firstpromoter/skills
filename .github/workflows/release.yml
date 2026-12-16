@@ -45,7 +45,7 @@ jobs:
           set -euo pipefail
           api="repos/$GITHUB_REPOSITORY/git"
           tree='[]'
-          for f in $(git ls-files .claude-plugin/plugin.json .mcp.json skills assets/icon.png LICENSE.md) .github/directory/README.md; do
+          for f in $(git ls-files .claude-plugin/plugin.json .mcp.json skills .claude-plugin/icon.png LICENSE.md) .github/directory/README.md; do
             sha=$(base64 -w0 "$f" | jq -Rs '{content: ., encoding: "base64"}' | gh api "$api/blobs" --input - -q .sha)
             tree=$(jq -c --arg p "${f#.github/directory/}" --arg s "$sha" '. + [{path: $p, mode: "100644", type: "blob", sha: $s}]' <<<"$tree")
           done
