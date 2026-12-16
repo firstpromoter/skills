@@ -27,8 +27,9 @@ jobs:
 
   # The plugin directory tracks the `directory` branch and, for unverified organizations, refuses
   # anything beyond what Claude Code needs. Each release (or manual run from main) publishes a parentless
-  # commit holding only the Claude Code plugin: manifest, MCP config, skills, icon and license.
-  # The README is left out: the directory refuses a new plugin whose text has install commands.
+  # commit holding only the Claude Code plugin: manifest, MCP config, skills, icon, README and license.
+  # README.md comes from .github/directory/README.md: it says what the MCP server can change, as the
+  # directory requires, without the install commands the directory refuses in a new plugin.
   directory:
     needs: release-please
     # always(): a manual run still publishes when release-please fails.
@@ -44,9 +45,9 @@ jobs:
           set -euo pipefail
           api="repos/$GITHUB_REPOSITORY/git"
           tree='[]'
-          for f in $(git ls-files .claude-plugin/plugin.json .mcp.json skills assets/icon.png LICENSE.md); do
+          for f in $(git ls-files .claude-plugin/plugin.json .mcp.json skills assets/icon.png LICENSE.md) .github/directory/README.md; do
             sha=$(base64 -w0 "$f" | jq -Rs '{content: ., encoding: "base64"}' | gh api "$api/blobs" --input - -q .sha)
-            tree=$(jq -c --arg p "$f" --arg s "$sha" '. + [{path: $p, mode: "100644", type: "blob", sha: $s}]' <<<"$tree")
+            tree=$(jq -c --arg p "${f#.github/directory/}" --arg s "$sha" '. + [{path: $p, mode: "100644", type: "blob", sha: $s}]' <<<"$tree")
           done
           t=$(jq -n --argjson t "$tree" '{tree: $t}' | gh api "$api/trees" --input - -q .sha)
           msg="chore: directory build of v$(jq -r .version .claude-plugin/plugin.json) ($(git rev-parse --short HEAD))"
