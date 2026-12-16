@@ -27,7 +27,8 @@ jobs:
 
   # The plugin directory tracks the `directory` branch and, for unverified organizations, refuses
   # anything beyond what Claude Code needs. Each release (or manual run from main) publishes a parentless
-  # commit holding only the Claude Code plugin: manifest, MCP config, skills, icon, README and license.
+  # commit holding only the Claude Code plugin: manifest, MCP config, skills, icon and license.
+  # The README is left out: the directory refuses a new plugin whose text has install commands.
   directory:
     needs: release-please
     if: needs.release-please.outputs.release_created || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
@@ -42,7 +43,7 @@ jobs:
           set -euo pipefail
           api="repos/$GITHUB_REPOSITORY/git"
           tree='[]'
-          for f in $(git ls-files .claude-plugin/plugin.json .mcp.json skills assets/icon.png README.md LICENSE.md); do
+          for f in $(git ls-files .claude-plugin/plugin.json .mcp.json skills assets/icon.png LICENSE.md); do
             sha=$(base64 -w0 "$f" | jq -Rs '{content: ., encoding: "base64"}' | gh api "$api/blobs" --input - -q .sha)
             tree=$(jq -c --arg p "$f" --arg s "$sha" '. + [{path: $p, mode: "100644", type: "blob", sha: $s}]' <<<"$tree")
           done
