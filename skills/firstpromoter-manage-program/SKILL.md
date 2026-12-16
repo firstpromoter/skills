@@ -14,7 +14,7 @@ Answer questions about the user's affiliate program from live data, and make cha
 
 ## Before you start
 
-- This skill needs the FirstPromoter MCP server. If its tools (`get_company_context`, `list_promoters`...) are not available, tell the user to connect it: `claude mcp add firstpromoter --transport http https://mcp.firstpromoter.com` (Claude Code), or add `https://mcp.firstpromoter.com` as a custom connector in their client. Setup per client: https://docs.firstpromoter.com/mcp/overview
+- This skill needs the FirstPromoter MCP server. If its tools (`get_company_context`, `list_promoters`...) are not available, tell the user to connect `https://mcp.firstpromoter.com` in their client. Setup per client: https://docs.firstpromoter.com/mcp/overview
 - Call `get_company_context` first. It gives the campaigns, currency and promoter counts you need to read every other answer correctly.
 - Tool reference: https://docs.firstpromoter.com/mcp/tools. Tool names can change while the server is experimental; trust the tool list you actually see.
 
