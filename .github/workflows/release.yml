@@ -31,7 +31,8 @@ jobs:
   # The README is left out: the directory refuses a new plugin whose text has install commands.
   directory:
     needs: release-please
-    if: needs.release-please.outputs.release_created || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
+    # always(): a manual run still publishes when release-please fails.
+    if: always() && (needs.release-please.outputs.release_created || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
