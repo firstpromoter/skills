@@ -3,7 +3,7 @@
   "name": "firstpromoter",
   "displayName": "FirstPromoter",
   "version": "1.2.4",
-  "description": "Integrate FirstPromoter affiliate tracking, run your affiliate program and review fraud. Includes the FirstPromoter MCP server.",
+  "description": "Run your FirstPromoter affiliate program, review fraud and add tracking to your app. Connects to your FirstPromoter account.",
   "author": {
     "name": "FirstPromoter",
     "url": "https://firstpromoter.com"

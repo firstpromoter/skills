@@ -7,7 +7,7 @@
     {
       "name": "firstpromoter",
       "displayName": "FirstPromoter",
-      "description": "Integrate FirstPromoter affiliate tracking, run your affiliate program and review fraud.",
+      "description": "Run your FirstPromoter affiliate program, review fraud and add tracking to your app.",
       "source": "./",
       "category": "productivity"
     }
