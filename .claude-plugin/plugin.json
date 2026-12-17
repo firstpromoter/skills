@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "firstpromoter",
   "displayName": "FirstPromoter",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "description": "Run your FirstPromoter affiliate program, review fraud and add tracking to your app. Connects to your FirstPromoter account.",
   "author": {
     "name": "FirstPromoter",

@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.7](https://github.com/firstpromoter/skills/compare/v1.2.6...v1.2.7) (2026-12-17)
+
+
+### Bug Fixes
+
+* leave the icon out of the directory build ([#30](https://github.com/firstpromoter/skills/issues/30)) ([ea828a8](https://github.com/firstpromoter/skills/commit/ea828a8ed19a33690bb19e68ff8a4f6f01c55781))
+
 ## [1.2.6](https://github.com/firstpromoter/skills/compare/v1.2.5...v1.2.6) (2026-12-17)
 
 
