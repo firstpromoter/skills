@@ -27,7 +27,8 @@ jobs:
 
   # The plugin directory tracks the `directory` branch and, for unverified organizations, refuses
   # anything beyond what Claude Code needs. Each release (or manual run from main) publishes a parentless
-  # commit holding only the Claude Code plugin: manifest, MCP config, skills, icon, README and license.
+  # commit holding only the Claude Code plugin: manifest, MCP config, skills, README and license.
+  # No icon: the directory refuses any image in a new plugin, so the icon is uploaded in the listing instead.
   # README.md comes from .github/directory/README.md: it says what the MCP server can change, as the
   # directory requires, without the install commands the directory refuses in a new plugin.
   directory:
@@ -45,7 +46,7 @@ jobs:
           set -euo pipefail
           api="repos/$GITHUB_REPOSITORY/git"
           tree='[]'
-          for f in $(git ls-files .claude-plugin/plugin.json .mcp.json skills .claude-plugin/icon.png LICENSE.md) .github/directory/README.md; do
+          for f in $(git ls-files .claude-plugin/plugin.json .mcp.json skills LICENSE.md) .github/directory/README.md; do
             sha=$(base64 -w0 "$f" | jq -Rs '{content: ., encoding: "base64"}' | gh api "$api/blobs" --input - -q .sha)
             tree=$(jq -c --arg p "${f#.github/directory/}" --arg s "$sha" '. + [{path: $p, mode: "100644", type: "blob", sha: $s}]' <<<"$tree")
           done
