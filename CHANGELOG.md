@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.5](https://github.com/firstpromoter/skills/compare/v1.2.4...v1.2.5) (2026-12-17)
+
+
+### Bug Fixes
+
+* keep the icon at .claude-plugin/icon.png ([#24](https://github.com/firstpromoter/skills/issues/24)) ([fefa8be](https://github.com/firstpromoter/skills/commit/fefa8becea46fa631a5c0c620c7bdaec3f19b9e3))
+* lead the plugin copy with running the program ([#26](https://github.com/firstpromoter/skills/issues/26)) ([301e6aa](https://github.com/firstpromoter/skills/commit/301e6aa5a22e34baafb516ffbcc5e7099fab046d))
+
 ## [1.2.4](https://github.com/firstpromoter/skills/compare/v1.2.3...v1.2.4) (2026-12-16)
 
 
