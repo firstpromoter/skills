@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.6](https://github.com/firstpromoter/skills/compare/v1.2.5...v1.2.6) (2026-12-17)
+
+
+### Bug Fixes
+
+* declare the OAuth endpoints for the ChatGPT directory ([#27](https://github.com/firstpromoter/skills/issues/27)) ([a7512bc](https://github.com/firstpromoter/skills/commit/a7512bc52df2f41dcc8636de40ec08dbf2d583ad))
+* stop pointing to the icon from the Claude manifest ([#28](https://github.com/firstpromoter/skills/issues/28)) ([59b1ee5](https://github.com/firstpromoter/skills/commit/59b1ee58cbdddfd3159fa4e6265d3c91b5e15134))
+
 ## [1.2.5](https://github.com/firstpromoter/skills/compare/v1.2.4...v1.2.5) (2026-12-17)
 
 
