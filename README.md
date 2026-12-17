@@ -1,6 +1,6 @@
 # FirstPromoter skills
 
-Official [Agent Skills](https://agentskills.io) for [FirstPromoter](https://firstpromoter.com), the affiliate and referral platform for SaaS. Use them from Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Windsurf, Amp and any other agent that supports `SKILL.md`.
+Official [Agent Skills](https://agentskills.io) for [FirstPromoter](https://firstpromoter.com), the AI-driven partnerships software behind affiliate, referral and creator programs, built for recurring revenue. Use them from Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, Windsurf, Amp and any other agent that supports `SKILL.md`.
 
 | Skill | What it does |
 |---|---|

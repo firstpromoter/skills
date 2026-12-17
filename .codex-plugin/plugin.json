@@ -1,7 +1,7 @@
 {
   "name": "firstpromoter",
   "version": "1.2.4",
-  "description": "Integrate FirstPromoter affiliate tracking, run your affiliate program and review fraud.",
+  "description": "Run your FirstPromoter affiliate program, review fraud and add tracking to your app.",
   "author": {
     "name": "FirstPromoter",
     "url": "https://firstpromoter.com"
@@ -21,7 +21,7 @@
   "interface": {
     "displayName": "FirstPromoter",
     "shortDescription": "Affiliate & referral programs",
-    "longDescription": "Manage your SaaS affiliate and referral program in FirstPromoter: add tracking to your app, answer affiliate support, commission, payout and reporting questions from live program data, list pending applications, and check referrals and commissions for fraud signals. Read-only by default; asks before every change.",
+    "longDescription": "Run your affiliate and referral program from ChatGPT: answer affiliate support, commission, payout and reporting questions from live program data, list pending applications, check referrals and commissions for fraud signals, and add FirstPromoter tracking to your app. Read-only by default; asks before every change.",
     "developerName": "FirstPromoter",
     "category": "Productivity",
     "capabilities": [
@@ -37,9 +37,9 @@
     "composerIcon": "./.claude-plugin/icon.png",
     "brandColor": "#1F2022",
     "defaultPrompt": [
-      "Integrate FirstPromoter tracking into this app.",
       "Who are my top affiliates this month?",
-      "Check pending commissions for fraud signals."
+      "Check pending commissions for fraud signals.",
+      "Integrate FirstPromoter tracking into this app."
     ]
   }
 }

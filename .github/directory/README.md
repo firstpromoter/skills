@@ -1,6 +1,6 @@
 # FirstPromoter skills
 
-Official [Agent Skills](https://agentskills.io) for [FirstPromoter](https://firstpromoter.com), the affiliate and referral platform for SaaS.
+Official [Agent Skills](https://agentskills.io) for [FirstPromoter](https://firstpromoter.com), the AI-driven partnerships software behind affiliate, referral and creator programs, built for recurring revenue.
 
 | Skill | What it does |
 |---|---|
