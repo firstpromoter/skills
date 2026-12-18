@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.8](https://github.com/firstpromoter/skills/compare/v1.2.7...v1.2.8) (2026-12-17)
+
+
+### Bug Fixes
+
+* serve the icon at assets/icon.png again ([#33](https://github.com/firstpromoter/skills/issues/33)) ([f366d96](https://github.com/firstpromoter/skills/commit/f366d96cc462acbc121b814c8fbbe4b878778d58))
+
 ## [1.2.7](https://github.com/firstpromoter/skills/compare/v1.2.6...v1.2.7) (2026-12-17)
 
 
