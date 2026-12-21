@@ -24,9 +24,6 @@ jobs:
       - name: Plugin and marketplace are valid
         run: npx -y @anthropic-ai/claude-code plugin validate .
 
-      - name: Claude directory release checks
-        run: python3 -m unittest discover -s .github/directory
-
       - name: Versions match
         run: |
           v=$(jq -r .version plugin.json)

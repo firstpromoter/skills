@@ -2,7 +2,7 @@
 name: firstpromoter-manage-program
 description: Run a FirstPromoter affiliate program through the FirstPromoter MCP server. Use for affiliate support lookups (is this person an affiliate, which referrals or leads are theirs, why a sale was not credited), commission and payout questions, program reports and leaderboards, listing pending affiliate applications, checking tracking or integration health, and making changes the user asks for (accept, reject or block an affiliate, approve applicants, change a commission, reward, promo code or email).
 license: MIT
-compatibility: Requires the FirstPromoter MCP server (https://mcp.firstpromoter.com, OAuth with a FirstPromoter admin or team login).
+compatibility: Requires a FirstPromoter MCP connection authorized by a FirstPromoter admin or team member.
 metadata:
   author: FirstPromoter
   version: "1.2.8" # x-release-please-version
@@ -14,9 +14,9 @@ Answer questions about the user's affiliate program from live data, and make cha
 
 ## Before you start
 
-- This skill needs the FirstPromoter MCP server. If its tools (`get_company_context`, `list_promoters`...) are not available, tell the user to connect `https://mcp.firstpromoter.com` in their client. Setup per client: https://docs.firstpromoter.com/mcp/overview
+- If FirstPromoter tools are missing, ask the user to connect FirstPromoter in their client and sign in. The MCP setup guide in the FirstPromoter developer documentation covers each client.
 - Call `get_company_context` first. It gives the campaigns, currency and promoter counts you need to read every other answer correctly.
-- Tool reference: https://docs.firstpromoter.com/mcp/tools. Tool names can change while the server is experimental; trust the tool list you actually see.
+- Use the tool names and parameter descriptions advertised by the connected server.
 
 ## Rules
 
