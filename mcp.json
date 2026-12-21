@@ -8,6 +8,8 @@
         "com.openai": {
           "auth": {
             "type": "oauth",
+            "authorizationServerBase": "https://mcp.firstpromoter.com",
+            "resource": "https://mcp.firstpromoter.com",
             "authorizationUrl": "https://mcp.firstpromoter.com/oauth/authorize",
             "tokenUrl": "https://mcp.firstpromoter.com/oauth/token",
             "registrationUrl": "https://mcp.firstpromoter.com/oauth/register",
@@ -16,7 +18,8 @@
             },
             "baseScopes": [
               "mcp"
-            ]
+            ],
+            "oidcEnabled": false
           }
         }
       }
