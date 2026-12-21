@@ -2,7 +2,7 @@
 name: firstpromoter-fraud-review
 description: Check FirstPromoter referrals and commissions for fraud signals through the FirstPromoter MCP server, and report the evidence without rating affiliates. Use when checking referrals or commissions before a payout, looking for self-referrals, duplicate signups, refund-heavy or ad-driven referrals, leaked promo codes, or unusual spikes, or when asked to block an affiliate for fraud.
 license: MIT
-compatibility: Requires the FirstPromoter MCP server (https://mcp.firstpromoter.com, OAuth with a FirstPromoter admin or team login).
+compatibility: Requires a FirstPromoter MCP connection authorized by a FirstPromoter admin or team member.
 metadata:
   author: FirstPromoter
   version: "1.2.8" # x-release-please-version
@@ -14,7 +14,7 @@ Find referrals and commissions that hit fraud or policy-abuse signals, show the 
 
 ## Before you start
 
-- Needs the FirstPromoter MCP server; if its tools are missing, tell the user to connect `https://mcp.firstpromoter.com` (setup: https://docs.firstpromoter.com/mcp/overview).
+- If FirstPromoter tools are missing, ask the user to connect FirstPromoter in their client and sign in. The MCP setup guide in the FirstPromoter developer documentation covers each client.
 - Call `get_company_context` for campaigns and currency.
 - Agree the scope: one affiliate (for example before a payout), one campaign, or the whole program over a date range. Default to the last 90 days.
 - For a whole program, start from money at stake: `list_commissions` with status pending (all pages), grouped by affiliate and sorted by amount. Review the top affiliates in depth instead of paging through every referral.
@@ -32,7 +32,7 @@ Find referrals and commissions that hit fraud or policy-abuse signals, show the 
 | Signal | How to find it |
 |---|---|
 | **Flagged referrals** | `list_referrals` returns `suspicion` per referral (called `fraud_check` in the REST API): `no_suspicion`, `same_ip_suspicion` (lead used the affiliate's own sign-in IP), `same_promoter_email` (affiliate referred their own email), `ad_source` (paid-ad traffic while the affiliate's ad traffic is pending approval). Count per affiliate. |
-| **Self or duplicate signups** | In `list_referrals` / `get_referral`, look for customer emails that match the affiliate's own (`get_promoter`) or each other exactly, or after normalizing aliases (`+tag`, and dots for Gmail). A shared domain alone is not evidence: common providers (gmail.com) and coworkers share domains. Treat a domain match as a signal only together with other evidence, such as the same IP flag or the affiliate's own company domain. |
+| **Self or duplicate signups** | In `list_referrals` / `get_referral`, look for customer emails that match the affiliate's own (`get_promoter`) or each other exactly, or after normalizing aliases (`+tag`, and dots for Gmail). A shared domain alone is not evidence: people who use the same mail provider or employer can share a domain. Treat a domain match as a signal only together with other evidence, such as the same IP flag or the affiliate's own company domain. |
 | **Refund and chargeback heavy** | `get_referral` event log shows refunds and disputes; `get_promoters_report` / `get_overview_report` give revenue vs refunds. Report an affiliate's refund share next to the program's. |
 | **Referrals without clicks** | `get_promoters_report` clicks vs referrals and customers. Many customers with zero or almost no tracked clicks can mean coupon leakage or cookie stuffing (or a legit coupon-only affiliate: check `list_promo_codes`). |
 | **Promo code leakage** | `list_promo_codes` for the affiliate, then their referral volume and timing. Sudden bursts from many unrelated customers suggest the code is on a coupon site. |
