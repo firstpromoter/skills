@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires a FirstPromoter MCP connection authorized by a FirstPromoter admin or team member.
 metadata:
   author: FirstPromoter
-  version: "1.2.8" # x-release-please-version
+  version: "1.2.9" # x-release-please-version
 ---
 
 # Manage a FirstPromoter program

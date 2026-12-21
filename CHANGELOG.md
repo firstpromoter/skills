@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.2.9](https://github.com/firstpromoter/skills/compare/v1.2.8...v1.2.9) (2026-12-21)
+
+
+### Bug Fixes
+
+* clean up Claude directory skill text ([#37](https://github.com/firstpromoter/skills/issues/37)) ([0f66b20](https://github.com/firstpromoter/skills/commit/0f66b20c0041c78aed683ce4e84dbbd53ca7fea7))
+* preserve ChatGPT OAuth settings ([#36](https://github.com/firstpromoter/skills/issues/36)) ([fe450cd](https://github.com/firstpromoter/skills/commit/fe450cdf06c0fb372c715fef9dd8b8b777ea9bfb))
+
 ## [1.2.8](https://github.com/firstpromoter/skills/compare/v1.2.7...v1.2.8) (2026-12-17)
 
 
