@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.10](https://github.com/firstpromoter/skills/compare/v1.2.9...v1.2.10) (2026-12-29)
+
+
+### Bug Fixes
+
+* restore the author URL in the Claude manifest ([#39](https://github.com/firstpromoter/skills/issues/39)) ([f8f601c](https://github.com/firstpromoter/skills/commit/f8f601c862e5aa001fda2e8bb74ac42509c76c5f))
+
 ## [1.2.9](https://github.com/firstpromoter/skills/compare/v1.2.8...v1.2.9) (2026-12-21)
 
 
