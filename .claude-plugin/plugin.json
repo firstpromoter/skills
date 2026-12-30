@@ -1,0 +1,20 @@
+{
+  "name": "firstpromoter",
+  "displayName": "FirstPromoter",
+  "version": "1.2.10",
+  "description": "Run your FirstPromoter affiliate program, review fraud and add tracking to your app. Connects to your FirstPromoter account.",
+  "author": {
+    "name": "FirstPromoter",
+    "url": "https://firstpromoter.com"
+  },
+  "homepage": "https://docs.firstpromoter.com",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://firstpromoter.com/privacy",
+  "keywords": [
+    "affiliate",
+    "referral",
+    "partner-program",
+    "firstpromoter",
+    "mcp"
+  ]
+}
